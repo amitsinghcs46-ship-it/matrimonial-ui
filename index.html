@@ -1,0 +1,637 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C0392B;--red-dark:#922B21;--red-light:#F9EBEA;
+  --gold:#D4AC0D;--gold-light:#FDF9E7;--gold-mid:#F4D03F;
+  --white:#FFFFFF;--off:#FDF8F5;--border:#EDD5D2;
+  --text:#2C1A17;--muted:#8B6460;--light-text:#BDC3C7;
+  --green:#1E8449;--phone-w:195px;--phone-h:408px;
+}
+body{font-family:'Hind',sans-serif;background:var(--color-background-secondary);padding:1rem 0}
+.row-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--color-text-secondary);text-transform:uppercase;margin:1.4rem 0 0.6rem 2px}
+.phones-row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.phones-row::-webkit-scrollbar{display:none}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.phone{width:var(--phone-w);height:var(--phone-h);background:#fff;border-radius:30px;border:2.5px solid #00000018;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(192,57,43,0.12),0 2px 6px rgba(0,0,0,0.08)}
+.phone-label{font-size:9.5px;color:var(--color-text-secondary);font-weight:600;text-align:center}
+.sbar{background:var(--red-dark);padding:7px 14px 4px;display:flex;justify-content:space-between}
+.sbar span{color:#fff;font-size:7.5px;font-weight:600}
+.screen{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* ── HEADER COMPONENT ── */
+.app-header{background:var(--red);padding:9px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.logo-row{display:flex;align-items:center;gap:5px}
+.logo-circle{width:26px;height:26px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:9px;font-weight:700;color:var(--red)}
+.logo-text{font-family:'Playfair Display',serif;font-size:11px;font-weight:700;color:#fff;line-height:1.1}
+.logo-sub{font-size:6px;color:rgba(255,255,255,0.75);letter-spacing:0.5px}
+.hdr-icons{display:flex;gap:7px;align-items:center}
+.hdr-ic{color:#fff;font-size:13px;position:relative}
+.badge-dot{position:absolute;top:-2px;right:-2px;width:6px;height:6px;background:var(--gold-mid);border-radius:50%;border:1px solid var(--red)}
+
+/* ── SPLASH ── */
+.splash-scr{flex:1;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.splash-emblem{width:70px;height:70px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--gold-mid)}
+.splash-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--red);line-height:1}
+.splash-plus{font-size:12px;color:var(--gold);font-weight:700}
+.splash-brand{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:700;letter-spacing:0.5px}
+.splash-tag{font-size:7.5px;color:rgba(255,255,255,0.7);letter-spacing:1.5px;text-transform:uppercase}
+.splash-bar{width:40px;height:3px;background:var(--gold-mid);border-radius:2px;margin-top:6px}
+.splash-loader{width:100px;height:2px;background:rgba(255,255,255,0.2);border-radius:2px;margin-top:16px;overflow:hidden;position:relative}
+.splash-loader::after{content:'';position:absolute;left:0;top:0;height:100%;width:60%;background:#fff;border-radius:2px}
+
+/* ── ONBOARDING ── */
+.onb-img{height:170px;background:linear-gradient(160deg,#FDF0EE,#F9D7D3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.onb-body{flex:1;padding:12px 14px;display:flex;flex-direction:column}
+.onb-h{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:5px}
+.onb-p{font-size:8.5px;color:var(--muted);line-height:1.6;flex:1}
+.page-dots{display:flex;gap:4px;margin:8px 0}
+.pd{width:18px;height:3px;background:var(--red);border-radius:2px}
+.pd-i{width:5px;height:3px;background:#DDD;border-radius:2px}
+.btn-red{background:var(--red);color:#fff;border-radius:10px;padding:9px;font-size:9px;font-weight:700;text-align:center;font-family:'Hind',sans-serif;letter-spacing:0.3px}
+.btn-outline{border:1.5px solid var(--border);color:var(--red);border-radius:10px;padding:7px;font-size:8.5px;font-weight:600;text-align:center;margin-top:5px}
+
+/* ── LOGIN ── */
+.login-body{flex:1;padding:12px 14px;display:flex;flex-direction:column;background:var(--off)}
+.login-card{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--border);flex:1}
+.lc-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.lc-sub{font-size:8px;color:var(--muted);margin-bottom:14px}
+.fl{display:flex;flex-direction:column;gap:1px;margin-bottom:9px}
+.fl label{font-size:8px;font-weight:600;color:var(--text);margin-bottom:3px}
+.fi{background:var(--off);border:1.5px solid var(--border);border-radius:9px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center}
+.fi span{font-size:8.5px;color:var(--text)}
+.fi-ph{color:#C0B8B5}
+.fi-ic{font-size:9px;color:var(--muted)}
+.forgot-link{text-align:right;font-size:7.5px;color:var(--red);font-weight:600;margin-bottom:10px}
+.divrow{display:flex;align-items:center;gap:7px;margin:8px 0}
+.divline{flex:1;height:0.5px;background:var(--border)}
+.divtxt{font-size:7.5px;color:var(--muted)}
+.soc-row{display:flex;gap:7px}
+.soc-btn{flex:1;border:1.5px solid var(--border);border-radius:9px;padding:7px 5px;display:flex;align-items:center;justify-content:center;gap:3px;background:#fff}
+.soc-btn span{font-size:7.5px;color:var(--text);font-weight:500}
+.reg-prompt{text-align:center;font-size:7.5px;color:var(--muted);margin-top:10px}
+.reg-prompt a{color:var(--red);font-weight:700}
+
+/* ── REGISTER ── */
+.reg-body{flex:1;padding:10px 12px;display:flex;flex-direction:column;background:var(--off);overflow:hidden}
+.step-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.step-txt{font-size:7.5px;color:var(--muted)}
+.step-cnt{font-size:7.5px;color:var(--red);font-weight:700}
+.prog{height:4px;background:#EDD5D2;border-radius:2px;margin-bottom:12px;overflow:hidden}
+.prog-f{height:4px;background:var(--red);border-radius:2px;width:28%}
+.reg-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px;flex:1}
+.sec-h{font-family:'Playfair Display',serif;font-size:12px;color:var(--text);font-weight:700;margin-bottom:10px}
+.chip-group{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.chip{padding:5px 9px;border-radius:20px;font-size:7.5px;font-weight:600;border:1.5px solid var(--border);color:var(--muted);background:#fff}
+.chip-on{background:var(--red);color:#fff;border-color:var(--red)}
+.chip-gold{background:var(--gold-light);color:#7D6608;border-color:var(--gold)}
+
+/* ── HOME ── */
+.home-banner{background:var(--red);padding:10px 12px 20px;flex-shrink:0}
+.greet{font-size:8px;color:rgba(255,255,255,0.75)}
+.h-name{font-family:'Playfair Display',serif;font-size:13px;color:#fff;font-weight:700;margin-bottom:8px}
+.search-box{background:#fff;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:5px}
+.search-box span{font-size:8px;color:#BDB;flex:1}
+.search-btn{background:var(--red);color:#fff;border-radius:7px;padding:4px 8px;font-size:7px;font-weight:700}
+.home-content{flex:1;background:var(--off);border-radius:16px 16px 0 0;margin-top:-10px;padding:10px 10px 0;overflow:hidden;display:flex;flex-direction:column}
+.sec-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.sec-title{font-size:9px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:0.5px}
+.see-all{font-size:7.5px;color:var(--red);font-weight:700}
+.mcard{background:#fff;border-radius:12px;border:1px solid var(--border);display:flex;gap:8px;padding:8px;margin-bottom:7px}
+.mava{width:46px;height:52px;border-radius:9px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:700}
+.minfo{flex:1;display:flex;flex-direction:column}
+.mname{font-size:10px;font-weight:700;color:var(--text);margin-bottom:1px}
+.mmeta{font-size:7.5px;color:var(--muted);line-height:1.5}
+.mtags{display:flex;gap:3px;margin-top:4px}
+.mtag{padding:2px 6px;border-radius:20px;font-size:6.5px;font-weight:700}
+.t-match{background:var(--red-light);color:var(--red)}
+.t-vfy{background:var(--gold-light);color:#7D6608}
+.t-new{background:#EAF5EA;color:var(--green)}
+.mbtns{display:flex;gap:5px;margin-top:5px}
+.mbtn-p{flex:1.5;background:var(--red);color:#fff;border-radius:7px;padding:4px;font-size:7px;font-weight:700;text-align:center;border:none}
+.mbtn-s{flex:1;background:var(--off);color:var(--red);border-radius:7px;padding:4px;font-size:7px;font-weight:700;text-align:center;border:1px solid var(--border)}
+
+/* ── SEARCH RESULTS ── */
+.filter-bar{background:#fff;border-bottom:1px solid var(--border);padding:7px 10px;display:flex;gap:5px;overflow-x:auto;flex-shrink:0}
+.filter-chip{padding:4px 9px;border-radius:20px;font-size:7.5px;font-weight:600;border:1px solid var(--border);white-space:nowrap;color:var(--muted)}
+.filter-chip-on{background:var(--red);color:#fff;border-color:var(--red)}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px 8px;overflow:hidden}
+.rcard{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.rcard-img{height:88px;display:flex;align-items:center;justify-content:center;position:relative;font-family:'Playfair Display',serif;font-size:24px;color:#fff;font-weight:700}
+.rcard-verified{position:absolute;top:5px;right:5px;background:var(--gold-mid);border-radius:6px;padding:1px 4px;font-size:6px;font-weight:700;color:#fff}
+.rcard-body{padding:6px 7px}
+.rcard-name{font-size:9px;font-weight:700;color:var(--text);margin-bottom:1px}
+.rcard-meta{font-size:7px;color:var(--muted)}
+.rcard-match{font-size:7px;color:var(--red);font-weight:700}
+
+/* ── PROFILE ── */
+.prof-hero{height:148px;position:relative;flex-shrink:0;overflow:hidden;display:flex;align-items:flex-end}
+.prof-grad{position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,rgba(44,26,23,0.85))}
+.prof-over{position:relative;z-index:2;padding:0 10px 8px;width:100%}
+.prof-nm{font-family:'Playfair Display',serif;font-size:14px;color:#fff;font-weight:700;line-height:1.2}
+.prof-sub{font-size:7.5px;color:rgba(255,255,255,0.8);margin-bottom:4px}
+.badges-row{display:flex;gap:4px}
+.pbadge{padding:2px 6px;border-radius:5px;font-size:6px;font-weight:700}
+.pb-vfy{background:var(--gold-mid);color:#fff}
+.pb-prem{background:var(--red);color:#fff}
+.prof-actions{position:absolute;top:8px;right:8px;display:flex;gap:5px;z-index:3}
+.pa-ic{width:24px;height:24px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff}
+.prof-tabs-row{display:flex;border-bottom:1.5px solid var(--border);background:#fff;flex-shrink:0}
+.ptab{flex:1;text-align:center;padding:7px 3px;font-size:7.5px;font-weight:700;color:var(--muted)}
+.ptab-a{color:var(--red);border-bottom:2.5px solid var(--red);margin-bottom:-1.5px}
+.prof-details{flex:1;padding:10px 12px;background:var(--off);overflow:hidden}
+.drow{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.dic{width:24px;height:24px;background:#fff;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.dk{font-size:7px;color:var(--muted);display:block}
+.dv{font-size:9px;font-weight:700;color:var(--text)}
+.prof-cta{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--border);background:#fff;flex-shrink:0}
+.pcta-p{flex:2;background:var(--red);color:#fff;border:none;border-radius:10px;padding:8px;font-size:8px;font-weight:700;text-align:center}
+.pcta-s{flex:1;background:#fff;color:var(--red);border:1.5px solid var(--red);border-radius:10px;padding:8px;font-size:8px;font-weight:700;text-align:center}
+.pcta-ic{width:36px;background:var(--off);border:1.5px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px}
+
+/* ── INTERESTS ── */
+.int-hdr{padding:9px 12px;background:#fff;border-bottom:1px solid var(--border);flex-shrink:0}
+.int-hdr-title{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--text)}
+.int-tabs-row{display:flex;background:#fff;border-bottom:1px solid var(--border);flex-shrink:0}
+.itab{flex:1;text-align:center;padding:7px;font-size:8px;font-weight:700;color:var(--muted)}
+.itab-a{color:var(--red);border-bottom:2.5px solid var(--red);margin-bottom:-1px}
+.ilist{flex:1;overflow:hidden}
+.iitem{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--border);background:#fff}
+.iitem:nth-child(even){background:var(--off)}
+.iava{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;color:#fff;font-weight:700}
+.iinfo{flex:1}
+.inm{font-size:9.5px;font-weight:700;color:var(--text)}
+.idt{font-size:7.5px;color:var(--muted)}
+.ibadge{padding:3px 8px;border-radius:5px;font-size:6.5px;font-weight:700;white-space:nowrap}
+.ib-new{background:var(--red-light);color:var(--red)}
+.ib-acc{background:#EAF5EA;color:var(--green)}
+.ib-sent{background:#FEF9E7;color:#9A7D0A}
+.ib-dec{background:#F5F5F5;color:#999}
+
+/* ── CHAT ── */
+.chat-hdr{background:var(--red);padding:9px 12px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chat-back{font-size:14px;color:#fff}
+.chat-ava{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:12px;color:#fff;font-weight:700;border:1.5px solid rgba(255,255,255,0.4)}
+.chat-nm{font-size:10px;font-weight:700;color:#fff}
+.chat-status{font-size:7px;color:rgba(255,255,255,0.75)}
+.chat-opts{margin-left:auto;color:#fff;font-size:14px}
+.chat-msgs{flex:1;padding:9px 10px;display:flex;flex-direction:column;gap:7px;background:var(--off);overflow:hidden}
+.msg-day{text-align:center;font-size:7px;color:var(--muted);padding:3px 8px;background:#fff;border-radius:10px;align-self:center;border:1px solid var(--border)}
+.msg-r{max-width:78%;background:#fff;border:1px solid var(--border);border-radius:12px 12px 12px 3px;padding:7px 9px;align-self:flex-start}
+.msg-s{max-width:78%;background:var(--red);border-radius:12px 12px 3px 12px;padding:7px 9px;align-self:flex-end}
+.msg-r span{font-size:8px;color:var(--text);line-height:1.5;display:block}
+.msg-s span{font-size:8px;color:#fff;line-height:1.5;display:block}
+.msg-time-r{font-size:6.5px;color:var(--muted);margin-top:2px}
+.msg-time-s{font-size:6.5px;color:rgba(255,255,255,0.65);text-align:right;margin-top:2px}
+.chat-inp-row{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff;border-top:1px solid var(--border);flex-shrink:0}
+.chat-attach{font-size:13px;color:var(--muted)}
+.chat-field{flex:1;background:var(--off);border:1.5px solid var(--border);border-radius:20px;padding:6px 11px;font-size:8px;color:var(--muted);font-family:'Hind',sans-serif}
+.chat-send-btn{width:30px;height:30px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ── MEMBERSHIP ── */
+.plan-hdr{background:var(--red);padding:10px 12px 16px;flex-shrink:0}
+.plan-h{font-family:'Playfair Display',serif;font-size:13px;color:#fff;font-weight:700}
+.plan-sh{font-size:8px;color:rgba(255,255,255,0.75)}
+.plans-body{flex:1;background:var(--off);border-radius:14px 14px 0 0;margin-top:-8px;padding:10px;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+.pcard{background:#fff;border-radius:12px;border:1.5px solid var(--border);padding:10px}
+.pcard-gold{border-color:var(--gold);background:linear-gradient(135deg,#FFFDF5,#FEF9E7)}
+.pcard-plat{border-color:var(--red);background:linear-gradient(135deg,#FFF5F5,#FDF0EE)}
+.pb-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px}
+.plan-pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:6.5px;font-weight:700}
+.pp-free{background:#EEE;color:#777}
+.pp-gold{background:var(--gold);color:#fff}
+.pp-plat{background:var(--red);color:#fff}
+.plan-price-big{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text)}
+.plan-price-mo{font-size:7.5px;color:var(--muted)}
+.plan-name-lg{font-size:10px;font-weight:700;color:var(--text);margin:2px 0}
+.feat-list{margin-top:4px}
+.feat-item{display:flex;align-items:flex-start;gap:4px;font-size:7.5px;color:var(--muted);margin-bottom:3px;line-height:1.4}
+.feat-ic{color:var(--red);font-size:8px;margin-top:0.5px;flex-shrink:0}
+.feat-ic-gold{color:var(--gold)}
+.select-plan{background:var(--red);color:#fff;border-radius:8px;padding:7px;font-size:8px;font-weight:700;text-align:center;margin-top:7px}
+.select-plan-gold{background:var(--gold)}
+
+/* ── BOTTOM NAV ── */
+.bnav{display:flex;background:#fff;border-top:1px solid var(--border);padding:6px 0 8px;flex-shrink:0}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.bni-ic{font-size:15px;color:#C0B8B5}
+.bni-ic-a{color:var(--red)}
+.bni-lbl{font-size:6.5px;color:#C0B8B5;font-weight:600}
+.bni-lbl-a{color:var(--red);font-weight:700}
+.bni-dot{width:5px;height:5px;background:var(--red);border-radius:50%;position:absolute;top:2px;right:26px;border:1px solid #fff}
+
+/* Avatar fills */
+.av-r{background:linear-gradient(160deg,#C0392B,#E74C3C)}
+.av-m{background:linear-gradient(160deg,#7D3C98,#A569BD)}
+.av-b{background:linear-gradient(160deg,#1A5276,#2E86C1)}
+.av-g{background:linear-gradient(160deg,#1E8449,#2ECC71)}
+.av-o{background:linear-gradient(160deg,#BA4A00,#E59866)}
+.av-face{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:700}
+.av-sm{font-size:13px}
+</style>
+
+<h2 class="sr-only">30Plus Matrimonial mobile app UI</h2>
+
+<div class="row-label">Auth & Onboarding</div>
+<div class="phones-row">
+
+  <!-- 1. SPLASH -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="splash-scr">
+          <div style="width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.2)">
+            <div class="splash-emblem"><div class="splash-num">30<span class="splash-plus">+</span></div></div>
+          </div>
+          <div class="splash-brand">30Plus Matrimonial</div>
+          <div class="splash-tag">Where hearts connect</div>
+          <div class="splash-bar"></div>
+          <div style="margin-top:20px;font-size:7.5px;color:rgba(255,255,255,0.5)">Finding your perfect match...</div>
+          <div class="splash-loader"></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Splash Screen</div>
+  </div>
+
+  <!-- 2. ONBOARDING -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="onb-img">
+          <svg viewBox="0 0 195 170" width="195" height="170">
+            <defs>
+              <radialGradient id="bg1" cx="50%" cy="50%"><stop offset="0%" stop-color="#FAE5E2"/><stop offset="100%" stop-color="#F9D7D3"/></radialGradient>
+            </defs>
+            <rect width="195" height="170" fill="url(#bg1)"/>
+            <circle cx="97" cy="90" r="55" fill="#C0392B" opacity="0.08"/>
+            <circle cx="65" cy="78" r="30" fill="#C0392B" opacity="0.75"/>
+            <circle cx="130" cy="78" r="30" fill="#7D3C98" opacity="0.7"/>
+            <circle cx="65" cy="68" r="12" fill="#fff" opacity="0.9"/>
+            <circle cx="130" cy="68" r="12" fill="#fff" opacity="0.9"/>
+            <text x="62.5" y="72.5" text-anchor="middle" font-size="13" fill="#C0392B">♥</text>
+            <text x="127.5" y="72.5" text-anchor="middle" font-size="13" fill="#7D3C98">♥</text>
+            <path d="M65 108 Q97 126 130 108" stroke="#C0392B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="97" cy="56" r="8" fill="#D4AC0D" opacity="0.8"/>
+            <text x="97" y="60" text-anchor="middle" font-size="9" fill="#fff">✦</text>
+          </svg>
+        </div>
+        <div class="onb-body">
+          <div class="onb-h">Find Your Life Partner</div>
+          <div class="onb-p">Connect with thousands of verified 30+ profiles. Trusted by millions across India for meaningful matrimonial matchmaking.</div>
+          <div class="page-dots"><div class="pd"></div><div class="pd-i"></div><div class="pd-i"></div></div>
+          <div class="btn-red">Get Started →</div>
+          <div class="btn-outline">Already Registered? Sign In</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Onboarding</div>
+  </div>
+
+  <!-- 3. LOGIN -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="app-header">
+          <div class="logo-row">
+            <div class="logo-circle">30+</div>
+            <div><div class="logo-text">30Plus</div><div class="logo-sub">MATRIMONIAL</div></div>
+          </div>
+        </div>
+        <div class="login-body">
+          <div class="login-card">
+            <div class="lc-title">Welcome Back!</div>
+            <div class="lc-sub">Sign in to find your perfect match</div>
+            <div class="fl">
+              <label>Email Address / Mobile</label>
+              <div class="fi"><span>priya.sharma@gmail.com</span><span class="fi-ic">✉</span></div>
+            </div>
+            <div class="fl">
+              <label>Password</label>
+              <div class="fi"><span>••••••••••</span><span class="fi-ic">👁</span></div>
+            </div>
+            <div class="forgot-link">Forgot Password?</div>
+            <div class="btn-red">Login to My Account</div>
+            <div class="divrow"><div class="divline"></div><div class="divtxt">or login with</div><div class="divline"></div></div>
+            <div class="soc-row">
+              <div class="soc-btn"><span style="font-weight:800;color:#DB4437;font-size:9px">G</span><span>Google</span></div>
+              <!-- <div class="soc-btn"><span style="font-weight:800;color:#3b5998;font-size:9px">f</span><span>Facebook</span></div> -->
+            </div>
+            <div class="reg-prompt">New here? <a>Register Free</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Login</div>
+  </div>
+
+  <!-- 4. REGISTER -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="app-header">
+          <div class="logo-row">
+            <div style="font-size:14px;color:#fff;margin-right:4px">←</div>
+            <div><div class="logo-text">Create Profile</div><div class="logo-sub">STEP 2 OF 7</div></div>
+          </div>
+        </div>
+        <div class="reg-body">
+          <div class="step-hdr"><span class="step-txt">Profile Completion</span><span class="step-cnt">28%</span></div>
+          <div class="prog"><div class="prog-f"></div></div>
+          <div class="reg-card">
+            <div class="sec-h">Personal Details</div>
+            <div class="fl"><label>Full Name</label><div class="fi"><span>Priya Sharma</span></div></div>
+            <div class="fl"><label>Date of Birth</label><div class="fi"><span>12 March 1988 &nbsp;·&nbsp; 36 yrs</span></div></div>
+            <label style="font-size:8px;font-weight:600;color:var(--text);display:block;margin-bottom:4px">Gender</label>
+            <div class="chip-group"><div class="chip chip-on">Female</div><div class="chip">Male</div></div>
+            <label style="font-size:8px;font-weight:600;color:var(--text);display:block;margin-bottom:4px">Marital Status</label>
+            <div class="chip-group"><div class="chip chip-on">Never Married</div><div class="chip">Divorced</div></div>
+            <div class="btn-red" style="margin-top:10px">Continue →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Register</div>
+  </div>
+
+</div>
+
+<div class="row-label">Home & Discovery</div>
+<div class="phones-row">
+
+  <!-- 5. HOME -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="home-banner">
+          <div class="app-header" style="background:transparent;padding:0 0 8px">
+            <div class="logo-row">
+              <div class="logo-circle">30+</div>
+              <div><div class="logo-text">30Plus</div><div class="logo-sub">MATRIMONIAL</div></div>
+            </div>
+            <div class="hdr-icons">
+              <div class="hdr-ic">🔔<div class="badge-dot"></div></div>
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;border:1.5px solid rgba(255,255,255,0.4);font-family:'Playfair Display',serif">P</div>
+            </div>
+          </div>
+          <div class="greet">Good Morning, Priya!</div>
+          <div class="h-name">Your Matches Today ❤</div>
+          <div class="search-box">🔍<span>Search profiles...</span><div class="search-btn">Search</div></div>
+        </div>
+        <div class="home-content">
+          <div class="sec-row"><span class="sec-title">Daily Recommendations</span><span class="see-all">View All</span></div>
+          <div class="mcard">
+            <div class="mava av-r" style="width:46px;height:52px"><div class="av-face">A</div></div>
+            <div class="minfo">
+              <div class="mname">Amit Kumar, 38</div>
+              <div class="mmeta">Software Engineer · Mumbai<br>Hindu · Brahmin · 5'11"</div>
+              <div class="mtags"><div class="mtag t-match">96% Match</div><div class="mtag t-vfy">✓ Verified</div></div>
+              <div class="mbtns"><div class="mbtn-p">Send Interest</div><div class="mbtn-s">Shortlist</div></div>
+            </div>
+          </div>
+          <div class="mcard">
+            <div class="mava av-b" style="width:46px;height:52px"><div class="av-face">R</div></div>
+            <div class="minfo">
+              <div class="mname">Rahul Mehta, 41</div>
+              <div class="mmeta">Doctor · Delhi · Hindu · 5'10"</div>
+              <div class="mtags"><div class="mtag t-match">89% Match</div><div class="mtag t-new">New</div></div>
+              <div class="mbtns"><div class="mbtn-p">Send Interest</div><div class="mbtn-s">Shortlist</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bni"><div class="bni-ic bni-ic-a">🏠</div><div class="bni-lbl bni-lbl-a">Home</div></div>
+          <div class="bni"><div class="bni-ic">🔍</div><div class="bni-lbl">Search</div></div>
+          <div class="bni"><div class="bni-ic">💌</div><div class="bni-lbl">Interests</div><div class="bni-dot"></div></div>
+          <div class="bni"><div class="bni-ic">💬</div><div class="bni-lbl">Chat</div></div>
+          <div class="bni"><div class="bni-ic">👤</div><div class="bni-lbl">Profile</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Home Dashboard</div>
+  </div>
+
+  <!-- 6. SEARCH RESULTS -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="app-header">
+          <div class="logo-row"><div style="font-size:14px;color:#fff;margin-right:6px">←</div><div><div class="logo-text" style="font-size:10px">Search Results</div><div class="logo-sub">248 PROFILES FOUND</div></div></div>
+          <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:4px 8px;display:flex;align-items:center;gap:3px"><span style="font-size:9px;color:#fff">⚙</span><span style="font-size:7.5px;color:#fff;font-weight:600">Filter</span></div>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-chip filter-chip-on">All</div>
+          <div class="filter-chip">30-35 yrs</div>
+          <div class="filter-chip">Mumbai</div>
+          <div class="filter-chip">Hindu</div>
+          <div class="filter-chip">Professional</div>
+        </div>
+        <div class="res-grid">
+          <div class="rcard"><div class="rcard-img av-r"><div class="av-face">A</div><div class="rcard-verified">✓ Verified</div></div><div class="rcard-body"><div class="rcard-name">Amit K., 38</div><div class="rcard-meta">Engineer · Mumbai</div><div class="rcard-match">96% Match</div></div></div>
+          <div class="rcard"><div class="rcard-img av-b"><div class="av-face">R</div></div><div class="rcard-body"><div class="rcard-name">Rahul M., 41</div><div class="rcard-meta">Doctor · Delhi</div><div class="rcard-match">89% Match</div></div></div>
+          <div class="rcard"><div class="rcard-img av-m"><div class="av-face">S</div><div class="rcard-verified">✓ Verified</div></div><div class="rcard-body"><div class="rcard-name">Suresh P., 36</div><div class="rcard-meta">CA · Pune</div><div class="rcard-match">82% Match</div></div></div>
+          <div class="rcard"><div class="rcard-img av-g"><div class="av-face">V</div></div><div class="rcard-body"><div class="rcard-name">Vikram S., 40</div><div class="rcard-meta">Lawyer · Blr</div><div class="rcard-match">78% Match</div></div></div>
+        </div>
+        <div class="bnav">
+          <div class="bni"><div class="bni-ic">🏠</div><div class="bni-lbl">Home</div></div>
+          <div class="bni"><div class="bni-ic bni-ic-a">🔍</div><div class="bni-lbl bni-lbl-a">Search</div></div>
+          <div class="bni"><div class="bni-ic">💌</div><div class="bni-lbl">Interests</div></div>
+          <div class="bni"><div class="bni-ic">💬</div><div class="bni-lbl">Chat</div></div>
+          <div class="bni"><div class="bni-ic">👤</div><div class="bni-lbl">Profile</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Search Results</div>
+  </div>
+
+  <!-- 7. PROFILE DETAIL -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar" style="position:absolute;z-index:5;width:195px"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen" style="position:relative">
+        <div class="prof-hero av-r" style="position:relative">
+          <div class="av-face" style="height:148px;font-size:48px;opacity:0.9">A</div>
+          <div class="prof-grad"></div>
+          <div class="prof-actions">
+            <div class="pa-ic">←</div>
+            <div class="pa-ic">♥</div>
+            <div class="pa-ic">⋮</div>
+          </div>
+          <div class="prof-over">
+            <div class="prof-nm">Amit Kumar</div>
+            <div class="prof-sub">38 yrs · Mumbai, Maharashtra · Software Engineer</div>
+            <div class="badges-row"><div class="pbadge pb-vfy">✓ ID Verified</div><div class="pbadge pb-prem">★ Premium</div><div class="pbadge" style="background:rgba(255,255,255,0.2);color:#fff">Hindu · Brahmin</div></div>
+          </div>
+        </div>
+        <div class="prof-tabs-row">
+          <div class="ptab ptab-a">About</div>
+          <div class="ptab">Family</div>
+          <div class="ptab">Career</div>
+          <div class="ptab">Photos</div>
+        </div>
+        <div class="prof-details">
+          <div class="drow"><div class="dic">📍</div><div><span class="dk">Location</span><span class="dv">Mumbai, Maharashtra</span></div></div>
+          <div class="drow"><div class="dic">🎓</div><div><span class="dk">Education</span><span class="dv">B.Tech – IIT Bombay</span></div></div>
+          <div class="drow"><div class="dic">💼</div><div><span class="dk">Occupation</span><span class="dv">Sr. Software Engineer, TCS</span></div></div>
+          <div class="drow"><div class="dic">💰</div><div><span class="dk">Annual Income</span><span class="dv">₹20–25 Lakhs</span></div></div>
+          <div class="drow"><div class="dic">📏</div><div><span class="dk">Height</span><span class="dv">5 ft 11 in</span></div></div>
+        </div>
+        <div class="prof-cta">
+          <div class="pcta-p">❤ Send Interest</div>
+          <div class="pcta-s">★ Shortlist</div>
+          <div class="pcta-ic">💬</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Profile Detail</div>
+  </div>
+
+</div>
+
+<div class="row-label">Interactions & Membership</div>
+<div class="phones-row">
+
+  <!-- 8. INTERESTS -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="app-header">
+          <div class="logo-row"><div><div class="logo-text">My Interests</div><div class="logo-sub">MANAGE CONNECTIONS</div></div></div>
+        </div>
+        <div class="int-tabs-row">
+          <div class="itab itab-a">Received (5)</div>
+          <div class="itab">Sent (12)</div>
+          <div class="itab">Accepted (3)</div>
+        </div>
+        <div class="ilist">
+          <div class="iitem">
+            <div class="iava av-r"><div class="av-face av-sm">A</div></div>
+            <div class="iinfo"><div class="inm">Amit Kumar, 38</div><div class="idt">Engineer · Mumbai · 2 hours ago</div></div>
+            <div class="ibadge ib-new">New ●</div>
+          </div>
+          <div class="iitem">
+            <div class="iava av-g"><div class="av-face av-sm">V</div></div>
+            <div class="iinfo"><div class="inm">Vikram Singh, 40</div><div class="idt">Lawyer · Bangalore · Yesterday</div></div>
+            <div class="ibadge ib-acc">Accepted</div>
+          </div>
+          <div class="iitem">
+            <div class="iava av-b"><div class="av-face av-sm">R</div></div>
+            <div class="iinfo"><div class="inm">Rahul Mehta, 41</div><div class="idt">Doctor · Delhi · 3 days ago</div></div>
+            <div class="ibadge ib-new">New ●</div>
+          </div>
+          <div class="iitem">
+            <div class="iava av-m"><div class="av-face av-sm">S</div></div>
+            <div class="iinfo"><div class="inm">Suresh Patel, 36</div><div class="idt">CA · Pune · 1 week ago</div></div>
+            <div class="ibadge ib-dec">Declined</div>
+          </div>
+          <div class="iitem">
+            <div class="iava av-o"><div class="av-face av-sm">K</div></div>
+            <div class="iinfo"><div class="inm">Karan Malhotra, 39</div><div class="idt">Architect · Chandigarh · 2 wks</div></div>
+            <div class="ibadge ib-sent">Pending</div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bni"><div class="bni-ic">🏠</div><div class="bni-lbl">Home</div></div>
+          <div class="bni"><div class="bni-ic">🔍</div><div class="bni-lbl">Search</div></div>
+          <div class="bni"><div class="bni-ic bni-ic-a">💌</div><div class="bni-lbl bni-lbl-a">Interests</div></div>
+          <div class="bni"><div class="bni-ic">💬</div><div class="bni-lbl">Chat</div></div>
+          <div class="bni"><div class="bni-ic">👤</div><div class="bni-lbl">Profile</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Interests</div>
+  </div>
+
+  <!-- 9. CHAT -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="chat-hdr">
+          <div class="chat-back">←</div>
+          <div class="chat-ava">V</div>
+          <div style="flex:1"><div class="chat-nm">Vikram Singh</div><div class="chat-status">🟢 Online now</div></div>
+          <div class="chat-opts">⋮</div>
+        </div>
+        <div class="chat-msgs">
+          <div class="msg-day">Today, 10:30 AM</div>
+          <div class="msg-r">
+            <span>Hello Priya! I came across your profile and was really impressed. Would love to connect! 🙏</span>
+            <div class="msg-time-r">10:32 AM</div>
+          </div>
+          <div class="msg-s">
+            <span>Hello Vikram! Thank you so much. I liked your profile too. Tell me more about yourself!</span>
+            <div class="msg-time-s">10:35 AM ✓✓</div>
+          </div>
+          <div class="msg-r">
+            <span>I'm from Delhi, working as a lawyer. Family-oriented, love to travel. What about you?</span>
+            <div class="msg-time-r">10:38 AM</div>
+          </div>
+          <div class="msg-s">
+            <span>I'm in HR, love music and cooking. Sounds like we have a lot in common! 😊</span>
+            <div class="msg-time-s">10:41 AM ✓✓</div>
+          </div>
+        </div>
+        <div class="chat-inp-row">
+          <div class="chat-attach">📎</div>
+          <div class="chat-field">Type your message...</div>
+          <div class="chat-send-btn"><span style="color:#fff;font-size:11px">➤</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Chat</div>
+  </div>
+
+  <!-- 10. MEMBERSHIP -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="sbar"><span>9:41</span><span>●●● 4G</span></div>
+      <div class="screen">
+        <div class="plan-hdr" style="background:var(--red)">
+          <div class="app-header" style="background:transparent;padding:0 0 6px">
+            <div class="logo-row"><div style="font-size:14px;color:#fff;margin-right:6px">←</div><div><div class="logo-text">Upgrade Plan</div><div class="logo-sub">UNLOCK FULL ACCESS</div></div></div>
+          </div>
+          <div class="plan-sh">More connections. Better matches. Faster replies.</div>
+        </div>
+        <div class="plans-body">
+          <div class="pcard">
+            <div class="pb-row"><div><div class="plan-pill pp-free">FREE</div><div class="plan-name-lg">Basic Plan</div></div><div style="text-align:right"><div class="plan-price-big">₹0</div><div class="plan-price-mo">/month</div></div></div>
+            <div class="feat-list">
+              <div class="feat-item"><span class="feat-ic">✓</span>5 interests per month</div>
+              <div class="feat-item"><span class="feat-ic">✓</span>View 10 profiles/day</div>
+              <div class="feat-item" style="color:#DDD"><span style="color:#DDD;font-size:8px">✗</span>&nbsp;Chat not included</div>
+            </div>
+          </div>
+          <div class="pcard pcard-gold">
+            <div class="pb-row"><div><div class="plan-pill pp-gold">⭐ MOST POPULAR</div><div class="plan-name-lg">Gold Plan</div></div><div style="text-align:right"><div class="plan-price-big">₹999</div><div class="plan-price-mo">/month</div></div></div>
+            <div class="feat-list">
+              <div class="feat-item"><span class="feat-ic feat-ic-gold">✓</span>Unlimited interests</div>
+              <div class="feat-item"><span class="feat-ic feat-ic-gold">✓</span>Chat with all matches</div>
+              <div class="feat-item"><span class="feat-ic feat-ic-gold">✓</span>Priority in search results</div>
+              <div class="feat-item"><span class="feat-ic feat-ic-gold">✓</span>View contact numbers</div>
+            </div>
+            <div class="select-plan select-plan-gold">Choose Gold Plan</div>
+          </div>
+          <div class="pcard pcard-plat">
+            <div class="pb-row"><div><div class="plan-pill pp-plat">PLATINUM</div><div class="plan-name-lg">Platinum Plan</div></div><div style="text-align:right"><div class="plan-price-big">₹1,999</div><div class="plan-price-mo">/month</div></div></div>
+            <div class="feat-list">
+              <div class="feat-item"><span class="feat-ic">✓</span>All Gold features</div>
+              <div class="feat-item"><span class="feat-ic">✓</span>Personal matchmaker</div>
+            </div>
+            <div class="select-plan">Choose Platinum Plan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Membership Plans</div>
+  </div>
+
+</div>
